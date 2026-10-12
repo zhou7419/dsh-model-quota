@@ -1,7 +1,7 @@
 {
   "name": "dsh-model-quota",
-  "description": "DSH web plugin: show the DeepSeek account balance in the sidebar footer.",
-  "version": "0.3.0",
+  "description": "DSH plugin (web GUI + desktop app): show the DeepSeek account balance in the sidebar footer.",
+  "version": "0.3.1",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -25,7 +25,8 @@
     "quota",
     "balance",
     "token-plan",
-    "qianwen"
+    "qianwen",
+    "desktop"
   ],
   "repository": {
     "type": "git",
@@ -40,16 +41,13 @@
       "patch": "./cordis.patch.yml"
     },
     "client": {
-      "platform": "web",
-      "inject": [
-        "@deepseek-ai/dsh-client-runtime"
-      ]
+      "platform": "web"
     }
   },
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
     "@deepseek-ai/schemastery": "^3.18.1",
-    "@deepseek-ai/dsh-credentials": "^0.1.1-rc.2 || ^0.1.5-rc.1"
+    "@deepseek-ai/dsh-credentials": "^0.1.1-rc.2 || ^0.1.5-rc.1 || >=0.2.0-rc.1 <0.3.0-0"
   }
 }
