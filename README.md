@@ -7,13 +7,14 @@ Web 界面（`dsh web`）与官方桌面客户端（DSH Desktop / Electron）**�
 > 上注册为精确 Fetch 路由（`/api/...`，位于 Connection 的鉴权围栏内），旧的
 > `rpc.handle(channel, handler, { authority })` 自定义通道 API 已废弃。
 >
-> **DSH 0.2.0 起的 peer 兼容闸门**：宿主在 boot 阶段用 `evaluatePluginCompatibility`
-> 校验插件的 `@deepseek-ai/dsh*` peer 范围（预发布版参与匹配），不匹配的 bundle 会被
-> **静默跳过**——不报错、不改 manifest、界面上什么都没有。而 semver 对 `0.x` 的 caret
-> 只允许 patch 位浮动，`^0.1.5-rc.1` 规范化后是 `>=0.1.5-rc.1 <0.2.0-0`，**会把整个
-> 0.2 行排除在外**。本包已声明 `>=0.2.0-rc.1 <0.3.0-0`，覆盖 0.2.0-rc.1 / 0.2.0-rc.2
-> 与 0.2.x（<0.3）。在桌面版上遇到"装完什么都不显示"时，通常就是这个原因；临时豁免
-> 可用 `dsh plugin allow-version`，但正确做法是修 peer 范围。
+> **版本要求**：`engines.dsh: >=0.1.5-rc.1 <0.4.0-0` —— 0.1.5 / 0.1.7 / 0.2.x / 0.3.x 全兼容。
+> 该字段存在时由它单独决定兼容性：宿主在 boot 阶段比对版本，不匹配的 bundle 会被
+> **静默跳过**（不报错、界面无任何提示），这正是「升级客户端后插件什么都不显示」的
+> 常见原因。修声明，而不是申请版本豁免。
+>
+> **0.3.0 迁移**：宿主移除了 `ctx.connection.requestRejection()`，精确 Fetch 路由改由
+> 共享 `/api` 通道在上游完成准入（只有 owner Peer 能到达路由）。插件已兼容：旧版本
+> 仍调用 `requestRejection`，0.3+ 直接依赖上游准入。
 
 ## 功能特性
 

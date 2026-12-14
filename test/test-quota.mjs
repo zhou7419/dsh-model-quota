@@ -93,6 +93,27 @@ const rejected = await (async () => {
 })();
 assert(rejected.status === 401, "rejection status is surfaced");
 
+// 4b) DSH 0.3 shape: the Host handle has no requestRejection()
+function makeModernCtx() {
+	return {
+		get: () => void 0,
+		connection: {
+			// 0.3 admits exact Fetch routes upstream; no requestRejection() exists.
+			fetch: {
+				register(route) {
+					registered = route;
+					return () => {};
+				}
+			}
+		}
+	};
+}
+apply(makeModernCtx(), NO_CLI);
+const modernResponse = await registered.fetch(post({ type: "client-request", rpcId: "modern", method: "get", payload: {} }));
+const modern = await modernResponse.json();
+assert(modernResponse.status === 200, "route answers 200 without requestRejection (DSH 0.3)");
+assert(modern.result.ok === true && modern.result.value.deepseek !== void 0, "0.3-shaped Host handle still serves a snapshot");
+
 // 5) Real DeepSeek balance fetch with the stored credential (network permitting)
 const credsPath = process.env.USERPROFILE ? process.env.USERPROFILE + "/.dsh/.credentials.yaml" : "";
 if (credsPath && existsSync(credsPath)) {
